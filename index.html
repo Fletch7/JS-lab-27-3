@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pet Adoption Centre</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px;}
+        .pet { border: 2px solid #ccc; margin: 10px; padding: 15px; justify-content:center; }
+        .available { border-color: green; }
+        .adopted { border-color: red; opacity: 0.5; }
+        
+    </style>
+</head>
+<body>
+    <h1>Happy Paws Adoption Centre</h1>
+    <div id="pet-list"></div>
+    
+    <script>
+        // Your JavaScript code goes here
+            let pets = [
+                { name: 'Shovel', type: 'Dog', age: 2, adopted: false },
+                { name: 'Churro', type: 'Dog', age: 0.6, adopted: false },
+                { name: 'Archie', type: 'Cat', age: 17, adopted: false },
+                { name: 'Diego', type: 'Giraffe', age: 12, adopted: true }
+            ];
+
+            // Function to display one pet. Displays only the first pet in the array for now.
+            function displayPet({name, type, age, adopted}) {
+                return `
+                    <div id="pet-list">
+                        <h2>${name}</h2>
+                        <p>Type: ${type}</p>
+                        <p>Age: ${age} years</p>
+                        <button onclick="adoptAPet()">Adopt</button>
+                    </div>
+                `;
+            }
+            displayPet(pets[0]);
+            {
+                document.getElementById('pet-list').innerHTML = displayPet(pets[0]);
+            }
+
+            //Displays all pets
+            function DisplayAllPets({name, type, age, adopted}){
+                let petListHTML = '';
+                pets.forEach(pet => {
+                    petListHTML += displayPet(pet);
+                });
+                document.getElementById('pet-list').innerHTML = petListHTML;
+                
+            }
+            DisplayAllPets(pets);
+
+            //Adopts a pet
+            function AdoptAPet(){
+
+            }
+
+            //Adopts the selected pet.
+            function AdoptAPet(){
+                pets[0].adopted = true;
+                DisplayAllPets(pets);
+            }
+            AdoptAPet();
+    </script>
+</body>
+</html>
