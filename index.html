@@ -41,9 +41,9 @@
 
             //Displays all pets
             function DisplayAllPets({name, type, age, adopted}){
-                let petListHTML = '';
+                let petHTML = '';
                 pets.forEach(pet => {
-                    petListHTML += displayPet(pet);
+                    petHTML += displayPet(pet);
                 });
                 document.getElementById('pet-list').innerHTML = petListHTML;
                 
